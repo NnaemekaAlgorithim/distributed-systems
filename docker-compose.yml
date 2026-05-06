@@ -1,0 +1,26 @@
+services:
+  node1:
+    build: .
+    container_name: node1
+    ports:
+    - "8080:8080"
+    environment:
+      - NODE_ID=node1
+      - PORT=8080
+      - PEERS=node2:8080,node3:8080
+
+  node2:
+    build: .
+    container_name: node2
+    environment:
+      - NODE_ID=node2
+      - PORT=8080
+      - PEERS=node1:8080,node3:8080
+
+  node3:
+    build: .
+    container_name: node3
+    environment:
+      - NODE_ID=node3
+      - PORT=8080
+      - PEERS=node1:8080,node2:8080
